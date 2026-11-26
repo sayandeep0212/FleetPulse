@@ -31,3 +31,22 @@ In compliance with hackathon transparency guidelines, all AI assistance is logge
 - **Human Review Checklist**:
   - Validate synthetic route coordinates in `simulator/physics.py`.
   - Check fault ramp rates in `simulator/faults.py`.
+
+### Phase 2 – Condense Pipeline Implementation
+- **Date**: 2026-11-26
+- **Tool**: Antigravity Assistant (AI Code Agent)
+- **Files Created**:
+  - `condense/transforms/validation.py`: Telemetry validation & DLQ routing
+  - `condense/transforms/enrichment.py`: Static fleet specs joining
+  - `condense/transforms/features.py`: Windowed statistical features (EWMA, linear regression slopes, vibration RMS, load-adjusted residual)
+  - `condense/transforms/scoring.py`: Multi-subsystem scoring (0-100) & status classification
+  - `condense/transforms/rul.py`: Remaining Useful Life estimation
+  - `condense/transforms/alerts.py`: Alert engine with hysteresis & dedupe
+  - `condense/transforms/recommendations.py`: Prescriptive maintenance ranking
+  - `condense/pipeline.py`: Pipeline coordinator
+  - `condense/replay.py`: Local replay harness
+  - `condense/README.md`: Architecture & deployment documentation
+  - `tests/test_condense_pipeline.py`: Unit tests (3/3 passing)
+- **Human Review Checklist**:
+  - Review scoring equations in `condense/transforms/scoring.py` against domain assumptions.
+  - Verify Condense hosted pipeline configuration in `condense/README.md`.
