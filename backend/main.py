@@ -89,6 +89,30 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.get("/")
+    async def root():
+        """Backend root portal providing service overview and documentation links."""
+        return {
+            "name": "FleetPulse Backend API",
+            "version": "0.1.0",
+            "status": "online",
+            "streaming_backbone": "Condense",
+            "dashboard_ui": "http://localhost:3000",
+            "interactive_docs": "http://localhost:8000/docs",
+            "endpoints": {
+                "health": "/healthz",
+                "fleet_overview": "/api/fleet",
+                "vehicle_detail": "/api/vehicles/{id}",
+                "vehicle_history": "/api/vehicles/{id}/history",
+                "alerts": "/api/alerts",
+                "maintenance_queue": "/api/maintenance/queue",
+                "streaming_latency": "/api/metrics/latency",
+                "sim_fault_injector": "/api/sim/fault",
+                "dtc_decoder": "/api/diagnostics/dtc/{code}",
+                "websocket_stream": "ws://localhost:8000/ws/stream"
+            }
+        }
+
     @app.get("/healthz")
     async def healthz():
         return {"status": "ok", "service": "fleetpulse-backend"}
