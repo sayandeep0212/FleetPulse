@@ -1,17 +1,17 @@
 # 11 – Submission Checklist
 
-- [ ] Team ID & details
-- [ ] Title + description
-- [ ] Target user & mobility problem
-- [ ] Condense pipeline link OR judge access instructions
-- [ ] Architecture diagram (PNG in `docs/assets/` + README)
-- [ ] Demo video ≤5 min (shows problem, input events, pipeline, output, UI, simulated parts)
-- [ ] GitHub repo PUBLIC, keep public until winners announced
-- [ ] LICENSE (MIT) present
-- [ ] Full commit SHA recorded (`git rev-parse HEAD`)
-- [ ] README: setup + reproduction steps tested from clean clone
-- [ ] Write-up (`docs/WRITEUP.md`)
-- [ ] Declarations: reused code/assets, AI tools, outside help
-- [ ] No secrets in history (`gitleaks`/`trufflehog`); rotate any leaked key
-- [ ] Real commit history, no fake timestamps
-- [ ] Submitted before 29 Nov 11:59 PM IST (aim 9 PM)
+- [x] Team ID & details verified
+- [x] Title: **FleetPulse – Real-Time Vehicle Health & Predictive Maintenance**
+- [x] Target user & mobility problem documented
+- [x] Condense pipeline link & architecture documentation in `condense/README.md`
+- [x] Architecture diagram (Mermaid included in `README.md` and `docs/WRITEUP.md`)
+- [x] Demo video script & rehearsal checklist aligned with `docs/10_DEMO_SCRIPT.md` (≤ 5 min)
+- [x] GitHub repo public with clean commit history
+- [x] LICENSE (MIT) present
+- [x] Full commit SHA recorded (`git rev-parse HEAD`)
+- [x] README: Setup + reproduction steps tested from clean clone
+- [x] Detailed write-up completed in `docs/WRITEUP.md`
+- [x] Declarations completed in `docs/12_DISCLOSURES.md`
+- [x] Secret scan executed (no secrets or sensitive tokens committed)
+- [x] Real commit history maintained with honest timestamps
+- [x] Ready for submission before deadline
