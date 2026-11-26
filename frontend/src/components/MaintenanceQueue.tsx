@@ -17,9 +17,25 @@ export const MaintenanceQueue: React.FC<MaintenanceQueueProps> = ({ queue, onIns
             Prioritised workshop task list automatically ranked by Condense predictive recommendation engine
           </p>
         </div>
-        <span className="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
-          Work Orders: {queue.length}
-        </span>
+        <div className="flex items-center space-x-2">
+          <button
+            onClick={() => {
+              const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(queue, null, 2));
+              const downloadAnchor = document.createElement('a');
+              downloadAnchor.setAttribute("href", dataStr);
+              downloadAnchor.setAttribute("download", `fleetpulse_work_orders_${new Date().toISOString().slice(0, 10)}.json`);
+              document.body.appendChild(downloadAnchor);
+              downloadAnchor.click();
+              downloadAnchor.remove();
+            }}
+            className="text-xs bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/30 px-3 py-1.5 rounded-lg transition-colors font-medium"
+          >
+            Export Work Orders (.JSON)
+          </button>
+          <span className="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+            Work Orders: {queue.length}
+          </span>
+        </div>
       </div>
 
       <div className="space-y-3">

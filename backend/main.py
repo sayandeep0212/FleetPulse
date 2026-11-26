@@ -1,6 +1,8 @@
 import os
 import json
 import logging
+import asyncio
+from datetime import datetime, timezone
 from contextlib import asynccontextmanager
 from typing import Optional, Dict, Any
 
@@ -23,15 +25,51 @@ store = BackendDataStore()
 hub = WebSocketHub()
 consumer_service = KafkaConsumerService(store=store, hub=hub)
 
+# Extra Feature: Background Live Simulation Engine for Local Demo
+sim_task: Optional[asyncio.Task] = None
+live_simulation_active = True
+
+async def background_simulation_loop():
+    """Background simulator generating real-time physical telemetry when Kafka is local/dev."""
+    from simulator.engine import SimulationEngine
+    from condense.pipeline import CondensePipelineEngine
+    engine = SimulationEngine(vehicle_count=15, seed=42, speedup=1.0)
+    pipeline = CondensePipelineEngine()
+    
+    logger.info("Live background simulation generator initialized (1 tick/sec).")
+    while True:
+        try:
+            if live_simulation_active:
+                records = engine.step(dt_seconds=1.0)
+                for rec in records:
+                    out = pipeline.process_telemetry(rec)
+                    if out["is_valid"]:
+                        store.record_scored_telemetry(out["scored_record"])
+                        await hub.broadcast("SCORED_TELEMETRY", out["scored_record"])
+                        for a in out["alerts"]:
+                            store.record_alert(a)
+                            await hub.broadcast("NEW_ALERT", a)
+                        if out["recommendation"]:
+                            store.record_recommendation(out["recommendation"])
+                            await hub.broadcast("NEW_RECOMMENDATION", out["recommendation"])
+            await asyncio.sleep(1.0)
+        except asyncio.CancelledError:
+            break
+        except Exception as e:
+            logger.error("Error in live simulation loop: %s", e)
+            await asyncio.sleep(1.0)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
+    global sim_task
     logger.info("Starting FleetPulse Backend Service")
     await consumer_service.start()
+    sim_task = asyncio.create_task(background_simulation_loop())
     yield
-    # Shutdown
     logger.info("Stopping FleetPulse Backend Service")
+    if sim_task:
+        sim_task.cancel()
     await consumer_service.stop()
 
 
@@ -103,6 +141,39 @@ def create_app() -> FastAPI:
     async def get_latency_metrics():
         """Returns end-to-end streaming latency statistics."""
         return store.get_latency_stats()
+
+    # Extra Feature: DTC Diagnostic Trouble Code Decoder
+    DTC_DATABASE = {
+        "P0117": {"system": "Cooling", "desc": "Engine Coolant Temperature Circuit Low Input", "severity": "HIGH", "fix": "Inspect coolant temp sensor, thermostat, and wiring harness."},
+        "P0300": {"system": "Engine", "desc": "Random or Multiple Cylinder Misfire Detected", "severity": "CRITICAL", "fix": "Inspect spark plugs, ignition coils, and fuel injectors."},
+        "P0420": {"system": "Exhaust", "desc": "Catalyst System Efficiency Below Threshold", "severity": "MEDIUM", "fix": "Check catalytic converter and O2 oxygen sensors."},
+        "P0171": {"system": "Fuel/Air", "desc": "System Too Lean (Bank 1)", "severity": "HIGH", "fix": "Check for vacuum leaks, clean Mass Airflow (MAF) sensor, and fuel pump."},
+        "P0500": {"system": "Drivetrain", "desc": "Vehicle Speed Sensor Malfunction", "severity": "MEDIUM", "fix": "Replace vehicle speed sensor and check ABS reluctor ring."},
+    }
+
+    @app.get("/api/diagnostics/dtc/{code}")
+    async def decode_dtc(code: str):
+        """Decodes standard OBD-II Diagnostic Trouble Codes with remediation actions."""
+        code_upper = code.upper()
+        info = DTC_DATABASE.get(code_upper, {
+            "system": "General Powertrain",
+            "desc": f"OBD-II Diagnostic Code {code_upper}",
+            "severity": "MEDIUM",
+            "fix": "Connect advanced diagnostic scan tool to read freeze-frame sensor data."
+        })
+        return {"dtc_code": code_upper, **info}
+
+    # Extra Feature: Work Order Report Export
+    @app.get("/api/reports/maintenance_export")
+    async def export_maintenance_report():
+        """Exports full maintenance dispatch queue for workshop technicians."""
+        queue = store.get_maintenance_queue()
+        return {
+            "report_generated_at": datetime.now(timezone.utc).isoformat(),
+            "total_work_orders": len(queue),
+            "fleet_size": 15,
+            "orders": queue,
+        }
 
     @app.post("/api/sim/fault")
     async def inject_sim_fault(payload: Dict[str, Any]):

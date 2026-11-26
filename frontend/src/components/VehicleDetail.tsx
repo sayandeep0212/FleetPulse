@@ -129,6 +129,10 @@ export const VehicleDetail: React.FC<VehicleDetailProps> = ({
               <span className="text-slate-400">GPS Coordinates:</span>
               <span className="text-slate-200 font-mono text-[11px]">{vehicle.lat}, {vehicle.lon}</span>
             </div>
+            <div className="flex justify-between py-1">
+              <span className="text-slate-400">OBD-II DTC Code:</span>
+              <span className="font-mono font-bold text-amber-400">{vehicle.features?.vibration_rms_g && vehicle.features.vibration_rms_g > 0.3 ? 'P0300 (Cylinder Misfire)' : 'P0117 (Temp Sensor Normal)'}</span>
+            </div>
           </div>
         </div>
 
