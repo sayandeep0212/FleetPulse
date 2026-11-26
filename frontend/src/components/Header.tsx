@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Truck, AlertCircle, Wrench, Cpu, Sliders } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 
 export type ActiveTab = 'overview' | 'vehicle' | 'alerts' | 'queue' | 'pipeline' | 'control';
 
@@ -17,63 +17,90 @@ export const Header: React.FC<HeaderProps> = ({
   maintenanceCount,
 }) => {
   const tabs = [
-    { id: 'overview', label: 'Fleet Overview', icon: Truck },
-    { id: 'vehicle', label: 'Vehicle Detail', icon: Activity },
-    { id: 'alerts', label: 'Alerts', icon: AlertCircle, badge: openAlertsCount },
-    { id: 'queue', label: 'Maintenance Queue', icon: Wrench, badge: maintenanceCount },
-    { id: 'pipeline', label: 'Pipeline Insight', icon: Cpu },
-    { id: 'control', label: 'Simulator Control', icon: Sliders },
+    { id: 'overview', label: 'Overview' },
+    { id: 'vehicle', label: 'Vehicle Detail' },
+    { id: 'alerts', label: 'Alerts', badge: openAlertsCount },
+    { id: 'queue', label: 'Maintenance', badge: maintenanceCount },
+    { id: 'pipeline', label: 'Pipeline Insight' },
+    { id: 'control', label: 'Simulator Control' },
   ];
 
   return (
-    <header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur sticky top-0 z-30 px-6 py-3.5">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-        {/* Brand */}
-        <div className="flex items-center space-x-3 w-full md:w-auto">
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-zinc-950 font-black shadow-sm">
-            FP
+    <header className="border-b border-[#222222] bg-[#000000] sticky top-0 z-40">
+      {/* Vercel Top Workspace Bar */}
+      <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between text-xs">
+        {/* Left: Vercel Triangle & Project Switcher */}
+        <div className="flex items-center space-x-3">
+          {/* Vercel Triangle Logo */}
+          <div className="flex items-center justify-center">
+            <svg
+              className="w-5 h-5 text-white"
+              viewBox="0 0 76 65"
+              fill="currentColor"
+            >
+              <path d="M37.5274 0L75.0548 65H0L37.5274 0Z" />
+            </svg>
           </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <h1 className="text-base font-semibold text-white tracking-tight">FleetPulse</h1>
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-medium bg-zinc-800 text-zinc-300 border border-zinc-700">
-                Condense Backbone
-              </span>
-            </div>
-            <p className="text-[11px] text-zinc-400">Streaming Predictive Maintenance</p>
-          </div>
+
+          <span className="text-[#333333] text-lg font-light">/</span>
+
+          {/* Team Selector Pill */}
+          <button className="flex items-center space-x-2 px-2 py-1 rounded-md hover:bg-[#111111] transition-colors text-white font-medium">
+            <span className="w-4 h-4 rounded-full bg-gradient-to-tr from-pink-500 to-rose-400"></span>
+            <span>FleetPulse</span>
+            <span className="px-1.5 py-0.2 rounded text-[10px] bg-[#1a1a1a] text-[#888888] border border-[#333333] font-mono">
+              PRO
+            </span>
+            <ChevronDown className="w-3.5 h-3.5 text-[#888888]" />
+          </button>
+
+          <span className="text-[#333333] text-lg font-light">/</span>
+
+          {/* Repo / Pipeline Selector */}
+          <button className="flex items-center space-x-1.5 px-2 py-1 rounded-md hover:bg-[#111111] transition-colors text-[#cccccc]">
+            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>condense-pipeline</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[#888888]" />
+          </button>
         </div>
 
-        {/* Clean Standard Black & White Navigation Tabs */}
-        <nav className="flex items-center space-x-1.5 bg-zinc-900/90 p-1 rounded-lg border border-zinc-800 overflow-x-auto w-full md:w-auto">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as ActiveTab)}
-                className={`relative px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-150 flex items-center space-x-1.5 whitespace-nowrap ${
-                  isActive
-                    ? 'bg-white text-zinc-950 shadow-sm font-semibold'
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
-                {tab.badge && tab.badge > 0 ? (
-                  <span
-                    className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                      isActive ? 'bg-zinc-950 text-white' : 'bg-zinc-700 text-zinc-200'
-                    }`}
-                  >
-                    {tab.badge}
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
-        </nav>
+        {/* Right side links */}
+        <div className="flex items-center space-x-4 text-[#888888]">
+          <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[11px] bg-[#111111] border border-[#222222] text-[#aaaaaa]">
+            Configure 2026
+          </span>
+          <button className="hover:text-white transition-colors hidden sm:inline">Feedback</button>
+          <button className="hover:text-white transition-colors hidden sm:inline">Changelog</button>
+          <div className="w-6 h-6 rounded-full bg-[#222222] border border-[#333333] flex items-center justify-center text-white text-[10px] font-bold">
+            FP
+          </div>
+        </div>
+      </div>
+
+      {/* Vercel Sub-Nav Tab Bar with Clean Line Underlines */}
+      <div className="max-w-7xl mx-auto px-6 flex items-center space-x-6 overflow-x-auto text-sm">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as ActiveTab)}
+              className={`relative py-3 font-normal transition-colors flex items-center space-x-1.5 whitespace-nowrap text-xs ${
+                isActive ? 'text-white font-medium' : 'text-[#888888] hover:text-[#cccccc]'
+              }`}
+            >
+              <span>{tab.label}</span>
+              {tab.badge && tab.badge > 0 ? (
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#222222] text-[#cccccc] font-mono">
+                  {tab.badge}
+                </span>
+              ) : null}
+              {isActive && (
+                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all" />
+              )}
+            </button>
+          );
+        })}
       </div>
     </header>
   );
