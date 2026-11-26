@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Vehicle } from '@/types';
-import { Cpu, ArrowRight, Zap, RefreshCw } from 'lucide-react';
+import { Cpu, ArrowRight } from 'lucide-react';
 
 interface PipelineInsightProps {
   vehicles: Vehicle[];
@@ -47,21 +47,21 @@ export const PipelineInsight: React.FC<PipelineInsightProps> = ({ vehicles }) =>
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-white flex items-center space-x-2">
-            <Cpu className="w-5 h-5 text-purple-400" />
-            <span>Condense Pipeline Insight (Streaming Backbone)</span>
+          <h3 className="text-base font-semibold text-white flex items-center space-x-2">
+            <Cpu className="w-4 h-4 text-zinc-400" />
+            <span>Condense Pipeline Insight</span>
           </h3>
-          <p className="text-xs text-slate-400">
-            Real-time side-by-side verification: Kafka raw ingestion topic vs. Condense scored egress topic
+          <p className="text-xs text-zinc-400">
+            Real-time side-by-side stream verification: Ingress telemetry topic vs. Condense scored egress
           </p>
         </div>
 
-        <div className="flex items-center space-x-3">
-          <label className="text-xs text-slate-400">Target Vehicle:</label>
+        <div className="flex items-center space-x-2.5">
+          <label className="text-xs text-zinc-400">Target Vehicle:</label>
           <select
             value={selectedVid}
             onChange={(e) => setSelectedVid(e.target.value)}
-            className="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-md px-3 py-1.5 focus:outline-none focus:border-purple-500 font-mono"
+            className="bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 rounded-md px-3 py-1.5 focus:outline-none focus:border-zinc-500 font-mono transition-colors"
           >
             {vehicles.map((v) => (
               <option key={v.vehicle_id} value={v.vehicle_id}>
@@ -72,63 +72,53 @@ export const PipelineInsight: React.FC<PipelineInsightProps> = ({ vehicles }) =>
         </div>
       </div>
 
-      {/* Stage Flow Indicator */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+      {/* Stage flow banner */}
+      <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
-            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-            <span className="font-mono text-slate-300">vehicle.telemetry.raw</span>
+          <div className="flex items-center space-x-2 bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+            <span className="font-mono text-zinc-300">vehicle.telemetry.raw</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-purple-400 hidden sm:inline" />
-          <div className="flex items-center space-x-1.5 bg-purple-500/10 text-purple-300 border border-purple-500/20 px-3 py-1.5 rounded-lg">
-            <span>Validate & Enrich</span>
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-500 hidden sm:inline" />
+          <div className="bg-zinc-800/60 text-zinc-300 border border-zinc-700/60 px-3 py-1.5 rounded-lg">
+            <span>Validation &amp; DLQ</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-purple-400 hidden sm:inline" />
-          <div className="flex items-center space-x-1.5 bg-purple-500/10 text-purple-300 border border-purple-500/20 px-3 py-1.5 rounded-lg">
-            <span>Windowed Features (EWMA, Slope, RMS)</span>
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-500 hidden sm:inline" />
+          <div className="bg-zinc-800/60 text-zinc-300 border border-zinc-700/60 px-3 py-1.5 rounded-lg">
+            <span>Windowed Features</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-purple-400 hidden sm:inline" />
-          <div className="flex items-center space-x-1.5 bg-purple-500/10 text-purple-300 border border-purple-500/20 px-3 py-1.5 rounded-lg">
-            <span>Scoring & RUL</span>
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-500 hidden sm:inline" />
+          <div className="bg-zinc-800/60 text-zinc-300 border border-zinc-700/60 px-3 py-1.5 rounded-lg">
+            <span>Scoring &amp; RUL</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-purple-400 hidden sm:inline" />
-          <div className="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="font-mono text-slate-300">vehicle.health.scored</span>
+          <ArrowRight className="w-3.5 h-3.5 text-zinc-500 hidden sm:inline" />
+          <div className="flex items-center space-x-2 bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span className="font-mono text-zinc-300">vehicle.health.scored</span>
           </div>
         </div>
       </div>
 
-      {/* Side by side JSON viewer */}
+      {/* Side-by-side JSON comparison */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Left: Raw Ingress Message */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
-          <div className="bg-slate-800/60 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-400 flex items-center space-x-1.5">
-              <span>Raw Telemetry Ingress</span>
-              <span className="text-[10px] text-slate-400 font-mono">(vehicle.telemetry.raw)</span>
-            </span>
-            <span className="text-[10px] bg-blue-500/10 text-blue-300 px-2 py-0.5 rounded border border-blue-500/20">
-              15 msgs/s
-            </span>
+        {/* Raw Ingress */}
+        <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden flex flex-col">
+          <div className="bg-zinc-950 px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between">
+            <span className="text-xs font-semibold text-zinc-300">Raw Telemetry Ingress</span>
+            <span className="text-[10px] font-mono text-zinc-500">vehicle.telemetry.raw</span>
           </div>
-          <pre className="p-4 text-[11px] font-mono text-slate-300 overflow-auto bg-slate-950 flex-1 leading-relaxed">
+          <pre className="p-4 text-[11px] font-mono text-zinc-300 overflow-auto bg-zinc-950 flex-1 leading-relaxed">
             {JSON.stringify(rawSample, null, 2)}
           </pre>
         </div>
 
-        {/* Right: Transformed Egress Message */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
-          <div className="bg-slate-800/60 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
-            <span className="text-xs font-semibold text-emerald-400 flex items-center space-x-1.5">
-              <span>Condense Transformed Egress</span>
-              <span className="text-[10px] text-slate-400 font-mono">(vehicle.health.scored)</span>
-            </span>
-            <span className="text-[10px] bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
-              Scored + RUL + Features
-            </span>
+        {/* Transformed Egress */}
+        <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden flex flex-col">
+          <div className="bg-zinc-950 px-4 py-2.5 border-b border-zinc-800 flex items-center justify-between">
+            <span className="text-xs font-semibold text-white">Condense Transformed Egress</span>
+            <span className="text-[10px] font-mono text-zinc-500">vehicle.health.scored</span>
           </div>
-          <pre className="p-4 text-[11px] font-mono text-emerald-300/90 overflow-auto bg-slate-950 flex-1 leading-relaxed">
+          <pre className="p-4 text-[11px] font-mono text-zinc-200 overflow-auto bg-zinc-950 flex-1 leading-relaxed">
             {JSON.stringify(transformedSample, null, 2)}
           </pre>
         </div>

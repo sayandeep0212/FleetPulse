@@ -35,6 +35,7 @@ export interface Vehicle {
   lon: number;
   speed_kmph: number;
   sim: boolean;
+  dtc?: string | null;
   metadata?: {
     vehicle_type: string;
     make_model: string;

@@ -82,7 +82,7 @@ export default function FleetPulseDashboard() {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
       await fetch(`${apiUrl}/api/alerts/${alertId}/ack`, { method: 'POST' });
     } catch (e) {
-      console.warn('Could not reach backend to ack alert; state updated locally.');
+      console.warn('Backend not reached; acknowledged locally.');
     }
   };
 
@@ -91,7 +91,6 @@ export default function FleetPulseDashboard() {
     scenario: string,
     params?: any
   ): Promise<boolean> => {
-    // Optimistic local state update for demo smoothness
     if (scenario === 'coolant_leak' && vehicleId === 'TRK-007') {
       setVehicles((prev) =>
         prev.map((v) =>
@@ -188,7 +187,7 @@ export default function FleetPulseDashboard() {
   const openAlertsCount = alerts.filter((a) => a.state === 'OPEN').length;
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col font-sans">
+    <div className="min-h-screen bg-zinc-950 flex flex-col font-sans text-zinc-100 antialiased selection:bg-white selection:text-zinc-950">
       <Banner isStreaming={isStreaming} />
       <Header
         activeTab={activeTab}
@@ -235,8 +234,8 @@ export default function FleetPulseDashboard() {
         )}
       </main>
 
-      <footer className="border-t border-slate-900 bg-slate-950 py-4 px-6 text-center text-xs text-slate-500">
-        FleetPulse &bull; Configure 2026 Hackathon Submission &bull; Streaming Backbone: Condense &bull; MIT Licence
+      <footer className="border-t border-zinc-900 bg-zinc-950 py-5 px-6 text-center text-xs text-zinc-500">
+        FleetPulse &bull; Configure 2026 Hackathon &bull; Condense Streaming Backbone &bull; MIT Licence
       </footer>
     </div>
   );
